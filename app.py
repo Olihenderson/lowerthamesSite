@@ -1,6 +1,6 @@
 import sqlite3
 
-from flask import Flask, g, render_template, render_template, request
+from flask import Flask, g, jsonify, render_template, render_template, request
 
 # makes the flask app, __name__ tells flask where to look for the templates and static folders
 app = Flask(__name__)
