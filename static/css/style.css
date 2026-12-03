@@ -102,3 +102,24 @@ h1 { color: var(--navy); }
 
 /* shown instead of the chart when a filter has no fish */
 .empty-message { color: #52606d; font-style: italic; }
+
+/* map panel header, title on the left and the reset button on the right */
+.panel-header { display: flex; justify-content: space-between; align-items: center; }
+.panel-header h2 { margin: 0; }
+.button-small { background: var(--orange); color: white; border: none; border-radius: 6px; padding: 0.4rem 0.9rem; font-weight: 600; cursor: pointer; }
+.button-small:hover { filter: brightness(0.9); }
+.hidden { display: none; }
+
+/* map background is a pale water blue, grid lines are very faint so they dont compete with the data */
+.map-background { fill: #f4f8fb; }
+.map-grid line { stroke: #dbe6ee; stroke-width: 1; }
+/* white outline round the town names so they stay readable on top of circles, pointer events none so clicks go through to the circles */
+.map-places text { font-size: 13px; fill: #52606d; text-anchor: middle; font-style: italic; pointer-events: none; paint-order: stroke; stroke: white; stroke-width: 4px; }
+.map-scale line { stroke: var(--text); stroke-width: 2; }
+.map-scale text { font-size: 12px; fill: var(--text); }
+
+/* site circles, see through so overlapping sites still show, orange outline on the clicked one */
+.site { fill: var(--blue); fill-opacity: 0.65; stroke: white; stroke-width: 1.5; cursor: pointer; }
+.site:hover { fill: var(--orange); }
+.site.not-surveyed { fill: white; fill-opacity: 1; stroke: #9aa5b1; }
+.site.selected { fill: var(--orange); fill-opacity: 0.9; stroke: var(--navy); stroke-width: 3; }
