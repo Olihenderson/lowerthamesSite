@@ -124,3 +124,47 @@ def api_species():
     for row in rows:
         species.append({"species": row[0], "total": row[1]})
     return jsonify(species), 200
+
+# one site's species breakdown, optionally for one year (for when you click a site on the map)
+# int: in the url means flask only matches numbers and hands us an int (lab 03 url variables)
+@app.route("/api/sites/<int:site_id>/")
+def api_site_detail(site_id):
+    year, error = read_year()
+    if error:
+        return jsonify({"error": error}), 400
+
+    db = get_db()
+
+    # look the site up first so we can send a 404 if it doesnt exist
+    site = db.cursor().execute(
+        "SELECT site_id, site_name, easting, northing FROM survey_results WHERE site_id=? LIMIT 1",
+        [site_id],
+    ).fetchone()
+    if site is None:
+        return jsonify({"error": "no site with id " + str(site_id)}), 404
+
+    if year is None:
+        sql = "SELECT species, SUM(fish_count) AS total FROM survey_results WHERE site_id=? GROUP BY species ORDER BY total DESC"
+        rows = db.cursor().execute(sql, [site_id]).fetchall()
+    else:
+        sql = "SELECT species, SUM(fish_count) AS total FROM survey_results WHERE site_id=? AND year=? GROUP BY species ORDER BY total DESC"
+        rows = db.cursor().execute(sql, [site_id, year]).fetchall()
+
+    species = []
+    for row in rows:
+        species.append({"species": row[0], "total": row[1]})
+
+    # the years this site was actually surveyed, handy for showing "not surveyed in 2022" on the dashboard
+    years = []
+    for row in db.cursor().execute("SELECT DISTINCT year FROM survey_results WHERE site_id=? ORDER BY year", [site_id]):
+        years.append(row[0])
+
+    data = {
+        "site_id": site[0],
+        "site_name": site[1],
+        "easting": site[2],
+        "northing": site[3],
+        "years_surveyed": years,
+        "species": species,
+    }
+    return jsonify(data), 200
