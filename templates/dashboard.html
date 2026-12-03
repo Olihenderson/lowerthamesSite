@@ -1,0 +1,10 @@
+<!-- dashboard page, just placeholders for now so the layout is there before the d3 stuff -->
+{% extends "base.html" %}
+{% block content %}
+<h1>Dashboard</h1>
+<!-- year slider will go here, it filters the map and chart at the same time -->
+<div class="controls">Year slider goes here</div>
+<!-- ids matter bc d3 will select these divs by id to draw into them later -->
+<div id="map" class="panel">Map goes here</div>
+<div id="bar-chart" class="panel">Bar chart goes here</div>
+{% endblock %}
