@@ -1,7 +1,38 @@
-from flask import Flask, render_template
+import sqlite3
+
+from flask import Flask, g, render_template
 
 # makes the flask app, __name__ tells flask where to look for the templates and static folders
 app = Flask(__name__)
+
+# where the database file lives, var folder like in lab 07
+db_location = "var/fish.db"
+
+
+# opens a db connection and keeps it on g so every bit of one request shares the same connection
+def get_db():
+    db = getattr(g, "db", None)
+    if db is None:
+        db = sqlite3.connect(db_location)
+        g.db = db
+    return db
+
+
+# flask runs this automatically when a request finishes, closes the connection so it doesnt stay open
+@app.teardown_appcontext
+def close_db_connection(exception):
+    db = getattr(g, "db", None)
+    if db is not None:
+        db.close()
+
+
+# builds a fresh empty table from schema.sql, only called from load_data.py so the app never wipes its own data
+def init_db():
+    with app.app_context():
+        db = get_db()
+        with app.open_resource("schema.sql", mode="r") as f:
+            db.cursor().executescript(f.read())
+        db.commit()
 
 
 # home page, the landing page ppl see first
@@ -22,3 +53,4 @@ def dashboard():
 @app.route("/about/")
 def about():
     return render_template("about.html", title="About the Data", page="about")
+
