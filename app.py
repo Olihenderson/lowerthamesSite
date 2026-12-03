@@ -76,3 +76,31 @@ def api_years():
         years.append(row[0])
     return jsonify(years), 200
 
+# every site with its position and total fish caught, optionally for one year (for the map)
+@app.route("/api/sites/")
+def api_sites():
+    year, error = read_year()
+    if error:
+        # 400 bad request bc the client sent something we cant use
+        return jsonify({"error": error}), 400
+
+    db = get_db()
+    # two versions of the query bc the year filter is optional
+    if year is None:
+        sql = "SELECT site_id, site_name, easting, northing, SUM(fish_count) FROM survey_results GROUP BY site_id ORDER BY site_name"
+        rows = db.cursor().execute(sql).fetchall()
+    else:
+        sql = "SELECT site_id, site_name, easting, northing, SUM(fish_count) FROM survey_results WHERE year=? GROUP BY site_id ORDER BY site_name"
+        rows = db.cursor().execute(sql, [year]).fetchall()
+
+    # rows come back as tuples, turn each one into a dict so the json has proper key names for d3
+    sites = []
+    for row in rows:
+        sites.append({
+            "site_id": row[0],
+            "site_name": row[1],
+            "easting": row[2],
+            "northing": row[3],
+            "total": row[4],
+        })
+    return jsonify(sites), 200
