@@ -5,7 +5,7 @@ from flask import Flask, g, jsonify, render_template, render_template, request
 # makes the flask app, __name__ tells flask where to look for the templates and static folders
 app = Flask(__name__)
 
-# where the database file lives, var folder like in lab 07
+# where the database file lives
 db_location = "var/fish.db"
 
 
@@ -126,7 +126,7 @@ def api_species():
     return jsonify(species), 200
 
 # one site's species breakdown, optionally for one year (for when you click a site on the map)
-# int: in the url means flask only matches numbers and hands us an int (lab 03 url variables)
+# int: in the url means flask only matches numbers and hands us an int 
 @app.route("/api/sites/<int:site_id>/")
 def api_site_detail(site_id):
     year, error = read_year()

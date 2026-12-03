@@ -49,7 +49,7 @@ def main():
                     skipped += 1
                     continue
 
-                # ? placeholders like lab 07 so values get escaped properly instead of glued into the sql string
+                # ? placeholders so values get escaped properly instead of glued into the sql string
                 # site coords come from the sites file not the survey row bc the survey ones shift slightly each year
                 cursor.execute(
                     "INSERT INTO survey_results VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",

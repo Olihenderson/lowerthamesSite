@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- title comes from render_template in app.py so each page gets its own tab name -->
     <title>{{ title }} · Lower Thames Freshwater Fish</title>
-    <!-- url_for builds the public url for the css file in the static folder (lab 05) -->
+    <!-- url_for builds the public url for the css file in the static folder -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
@@ -26,7 +26,7 @@
     </header>
 
     <main>
-        <!-- empty slot, each child template fills this with its own content (template inheritance, lab 05) -->
+        <!-- empty slot, each child template fills this with its own content -->
         {% block content %}{% endblock %}
     </main>
 
