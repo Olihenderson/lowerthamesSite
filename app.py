@@ -1,6 +1,6 @@
 import sqlite3
 
-from flask import Flask, g, render_template
+from flask import Flask, g, render_template, render_template, request
 
 # makes the flask app, __name__ tells flask where to look for the templates and static folders
 app = Flask(__name__)
@@ -53,4 +53,26 @@ def dashboard():
 @app.route("/about/")
 def about():
     return render_template("about.html", title="About the Data", page="about")
+
+
+# turns the ?year= url parameter into a number, returns (year, error)
+# year is None when no year was given which means "all years"
+def read_year():
+    year = request.args.get("year", "")
+    if year == "":
+        return None, None
+    # isdigit is false for stuff like "abc" or "20x4" so we can send a proper 400 back
+    if not year.isdigit():
+        return None, "year must be a whole number, e.g. ?year=2024"
+    return int(year), None
+
+
+# list of years in the data, the slider on the dashboard uses this for its min and max
+@app.route("/api/years/")
+def api_years():
+    db = get_db()
+    years = []
+    for row in db.cursor().execute("SELECT DISTINCT year FROM survey_results ORDER BY year"):
+        years.append(row[0])
+    return jsonify(years), 200
 
