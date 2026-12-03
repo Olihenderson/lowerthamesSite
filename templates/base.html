@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- stops mobiles zooming right out, page scales to the screen width instead -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- title comes from render_template in app.py so each page gets its own tab name -->
+    <title>{{ title }} · Lower Thames Freshwater Fish</title>
+    <!-- url_for builds the public url for the css file in the static folder (lab 05) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- header and nav live here once so every page that extends this gets them for free -->
+    <header class="site-header">
+        <a class="logo" href="{{ url_for('index') }}">Lower Thames Freshwater Fish</a>
+        <nav>
+            <!-- url_for takes the function name from app.py not the url, so links dont break if a url changes -->
+            <!-- the if tag only adds class="active" on the page we're on, so that link gets the orange underline -->
+            <a href="{{ url_for('index') }}"
+               {% if page == 'index' %}class="active"{% endif %}>Home</a>
+            <a href="{{ url_for('dashboard') }}"
+               {% if page == 'dashboard' %}class="active"{% endif %}>Dashboard</a>
+            <a href="{{ url_for('about') }}"
+               {% if page == 'about' %}class="active"{% endif %}>About the Data</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- empty slot, each child template fills this with its own content (template inheritance, lab 05) -->
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- footer credits the data source on every page -->
+    <footer class="site-footer">
+        Data: Environment Agency Freshwater Fish Surveys · Oliver Henderson 40713911
+    </footer>
+</body>
+</html>
