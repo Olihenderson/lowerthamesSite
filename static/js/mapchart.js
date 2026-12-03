@@ -51,14 +51,16 @@ function setUpMap(allSites, onSiteClick) {
         .attr("height", mapHeight)
         .on("click", function () { onSiteClick(null); });
 
-    // faint 5km grid lines, the national grid is in metres so every 5000 is 5km
-    const grid = svg.append("g").attr("class", "map-grid");
-    for (let e = Math.ceil(minE / 5000) * 5000; e <= maxE; e += 5000) {
-        grid.append("line").attr("x1", mapX(e)).attr("x2", mapX(e)).attr("y1", 0).attr("y2", mapHeight);
-    }
-    for (let n = Math.ceil(minN / 5000) * 5000; n <= maxN; n += 5000) {
-        grid.append("line").attr("x1", 0).attr("x2", mapWidth).attr("y1", mapY(n)).attr("y2", mapY(n));
-    }
+    // my own drawing of the thames, traced over the site positions at exactly the map size (900 x 678)
+    // so it lines up when drawn from the top left corner at the same width and height as the map
+    svg.append("image")
+        .attr("class", "map-river")
+        .attr("href", "/static/img/thamesmap.png")
+        .attr("x", 0)
+        .attr("y", 0)
+        .attr("width", mapWidth)
+        .attr("height", mapHeight)
+        .attr("preserveAspectRatio", "none");
 
     // group the circles go in, filled by drawMap
     svg.append("g").attr("class", "map-sites");
@@ -72,13 +74,6 @@ function setUpMap(allSites, onSiteClick) {
         .attr("x", function (d) { return mapX(d.easting); })
         .attr("y", function (d) { return mapY(d.northing) - 22; })
         .text(function (d) { return d.name; });
-
-    // scale bar in the bottom left, 5km long, so ppl get a sense of distance
-    const bar = svg.append("g")
-        .attr("class", "map-scale")
-        .attr("transform", "translate(" + mapMargin + "," + (mapHeight - 12) + ")");
-    bar.append("line").attr("x1", 0).attr("x2", 5000 / metresPerPixel);
-    bar.append("text").attr("x", 5000 / metresPerPixel + 6).attr("dy", "0.35em").text("5 km");
 }
 
 // colours and sizes the circles for the current filter
