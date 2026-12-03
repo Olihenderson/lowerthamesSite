@@ -104,3 +104,23 @@ def api_sites():
             "total": row[4],
         })
     return jsonify(sites), 200
+
+# total of each species across the whole lower thames, optionally for one year (for the bar chart)
+@app.route("/api/species/")
+def api_species():
+    year, error = read_year()
+    if error:
+        return jsonify({"error": error}), 400
+
+    db = get_db()
+    if year is None:
+        sql = "SELECT species, SUM(fish_count) AS total FROM survey_results GROUP BY species ORDER BY total DESC"
+        rows = db.cursor().execute(sql).fetchall()
+    else:
+        sql = "SELECT species, SUM(fish_count) AS total FROM survey_results WHERE year=? GROUP BY species ORDER BY total DESC"
+        rows = db.cursor().execute(sql, [year]).fetchall()
+
+    species = []
+    for row in rows:
+        species.append({"species": row[0], "total": row[1]})
+    return jsonify(species), 200
