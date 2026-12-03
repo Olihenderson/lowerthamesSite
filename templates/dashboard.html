@@ -14,8 +14,15 @@
        which is why small fish like minnow jump up from that year.</p>
 </div>
 
-<!-- map goes here in the next step -->
-<div id="map" class="panel">Map goes here</div>
+<!-- map of survey sites, d3 draws it inside #map-chart -->
+<div id="map" class="panel">
+    <div class="panel-header">
+        <h2>Survey sites</h2>
+        <button id="clear-site" class="button-small hidden">Show whole river</button>
+    </div>
+    <p class="note">Bigger circles caught more fish. Hollow dots weren't surveyed that year. Click a site to see its species below.</p>
+    <div id="map-chart"></div>
+</div>
 
 <!-- d3 draws the bar chart inside #bar-chart -->
 <div class="panel">
@@ -24,8 +31,9 @@
 </div>
 
 <!-- scripts go last so the divs above already exist when the js runs -->
-<!-- d3 is saved in our static folder (lab 05 static files) so the dashboard doesnt rely on a cdn -->
+<!-- d3 is saved in our static folder so the dashboard doesnt rely on a cdn -->
 <script src="{{ url_for('static', filename='js/d3.v7.min.js') }}"></script>
 <script src="{{ url_for('static', filename='js/barchart.js') }}"></script>
+<script src="{{ url_for('static', filename='js/mapchart.js') }}"></script>
 <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
 {% endblock %}
