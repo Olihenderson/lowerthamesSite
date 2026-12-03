@@ -33,6 +33,19 @@ function updateDashboard() {
     }
     d3.select("#year-label").text(yearText);
 
+
+    // point the download button at the export endpoint with the same filters the charts are using
+    let exportUrl = withYear("/api/export/");
+    if (selectedSiteId !== null) {
+        if (selectedYear === null) {
+            exportUrl = exportUrl + "?site=" + selectedSiteId;
+        } else {
+            exportUrl = exportUrl + "&site=" + selectedSiteId;
+        }
+    }
+    d3.select("#download-csv").attr("href", exportUrl);
+    
+
     // reset button only shows when a site is picked
     d3.select("#clear-site").classed("hidden", selectedSiteId === null);
 

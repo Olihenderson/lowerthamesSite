@@ -1,3 +1,5 @@
+import csv
+import io
 import sqlite3
 
 from flask import Flask, g, jsonify, render_template, render_template, request
@@ -168,3 +170,59 @@ def api_site_detail(site_id):
         "species": species,
     }
     return jsonify(data), 200
+
+
+
+# downloads the rows behind whatever the dashboard is showing as a csv file
+# takes the same ?year= as the other endpoints plus an optional ?site= for one site
+@app.route("/api/export/")
+def api_export():
+    year, error = read_year()
+    if error:
+        return jsonify({"error": error}), 400
+
+    site = request.args.get("site", "")
+    if site != "" and not site.isdigit():
+        return jsonify({"error": "site must be a site id number, e.g. ?site=8073"}), 400
+
+    # build the where part of the query bit by bit depending which filters were sent
+    # the values still go in through ? placeholders so nothing from the url gets glued into the sql
+    conditions = []
+    values = []
+    if year is not None:
+        conditions.append("year=?")
+        values.append(year)
+    if site != "":
+        conditions.append("site_id=?")
+        values.append(int(site))
+
+    sql = "SELECT site_id, site_name, easting, northing, survey_date, year, method, species, latin_name, fish_count FROM survey_results"
+    if len(conditions) > 0:
+        sql = sql + " WHERE " + " AND ".join(conditions)
+    sql = sql + " ORDER BY survey_date, site_name, species"
+
+    db = get_db()
+    rows = db.cursor().execute(sql, values).fetchall()
+
+    # write the csv into a string in memory instead of a file on disk, stringio acts like a file
+    output = io.StringIO()
+    writer = csv.writer(output)
+    writer.writerow(["site_id", "site_name", "easting", "northing", "survey_date", "year", "method", "species", "latin_name", "fish_count"])
+    writer.writerows(rows)
+
+    # filename says what filters were used so downloads dont all end up with the same name
+    filename = "lower_thames_fish"
+    if year is None:
+        filename = filename + "_all_years"
+    else:
+        filename = filename + "_" + str(year)
+    if site != "":
+        filename = filename + "_site_" + site
+    filename = filename + ".csv"
+
+    # content type tells the browser its a csv, content disposition attachment makes it download instead of showing as text
+    headers = {
+        "Content-Type": "text/csv",
+        "Content-Disposition": "attachment; filename=" + filename,
+    }
+    return output.getvalue(), 200, headers

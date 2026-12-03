@@ -123,3 +123,6 @@ h1 { color: var(--navy); }
 .site:hover { fill: var(--orange); }
 .site.not-surveyed { fill: white; fill-opacity: 1; stroke: #9aa5b1; }
 .site.selected { fill: var(--orange); fill-opacity: 0.9; stroke: var(--navy); stroke-width: 3; }
+
+/* download button sits under the slider, inline block so the margin above it works */
+.download { display: inline-block; margin-top: 0.75rem; text-decoration: none; }
