@@ -1,0 +1,79 @@
+/* colour palette from my part 1 report, blues for the water feel and orange to contrast */
+/* stored as variables so i only change a colour in one place */
+:root {
+    --navy: #0b3c5d;
+    --blue: #1d6fa3;
+    --light: #e8f1f8;
+    --orange: #f28c28;
+    --text: #1f2933;
+}
+
+/* makes padding count inside the width so boxes dont end up wider than expected */
+* { box-sizing: border-box; }
+
+/* flex column so the footer gets pushed to the bottom even on short pages */
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+    background: var(--light);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* navy bar across the top, logo on the left and links on the right */
+.site-header {
+    background: var(--navy);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+}
+.site-header a { color: white; text-decoration: none; }
+.logo { font-weight: 700; font-size: 1.2rem; }
+
+/* gap between nav links, padding leaves room for the underline */
+nav a { margin-left: 1.5rem; padding-bottom: 4px; }
+
+/* orange underline on the current page (set by the if tag in base.html) and on hover */
+nav a.active, nav a:hover { border-bottom: 3px solid var(--orange); }
+
+/* flex 1 makes main fill the leftover space, max width stops it stretching on big screens */
+main { flex: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 2rem; }
+
+h1 { color: var(--navy); }
+
+/* home page intro, centred with loads of space so it feels clean not cluttered */
+.hero { text-align: center; padding: 4rem 1rem; }
+
+/* main call to action button, orange so it stands out against all the blue */
+.button {
+    display: inline-block;
+    background: var(--orange);
+    color: white;
+    padding: 0.8rem 1.6rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+}
+.button:hover { filter: brightness(0.9); }
+
+/* white cards for the map and chart so they stand out from the light blue background */
+.panel {
+    background: white;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    min-height: 200px;
+}
+
+/* footer matches the header so the page feels framed */
+.site-footer {
+    background: var(--navy);
+    color: #cbd5e1;
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.85rem;
+}
