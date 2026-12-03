@@ -77,3 +77,28 @@ h1 { color: var(--navy); }
     padding: 1rem;
     font-size: 0.85rem;
 }
+
+/* short intro text under the dashboard title, max width keeps the lines a comfy length to read */
+.intro { max-width: 70ch; line-height: 1.5; }
+
+/* the slider panel doesnt need the 200px min height the other panels have */
+.controls { min-height: 0; }
+.controls label { display: block; font-size: 1.1rem; margin-bottom: 0.5rem; }
+.controls strong { color: var(--orange); }
+
+/* accent-color makes the slider orange to match the palette */
+#year-slider { width: 100%; accent-color: var(--orange); cursor: pointer; }
+
+/* year labels under the slider, spread evenly so they line up with the slider positions */
+.slider-ticks { display: flex; justify-content: space-between; font-size: 0.8rem; color: #52606d; margin-top: 0.25rem; }
+.note { font-size: 0.85rem; color: #52606d; margin: 0.75rem 0 0; }
+.panel h2 { color: var(--navy); font-size: 1.1rem; margin: 0 0 0.5rem; }
+
+/* bar colours, blue normally and orange when you hover so its clear which one youre on */
+.bar { fill: var(--blue); }
+.bar:hover { fill: var(--orange); }
+.bar-label { font-size: 12px; fill: var(--text); }
+.y-axis text { font-size: 12px; }
+
+/* shown instead of the chart when a filter has no fish */
+.empty-message { color: #52606d; font-style: italic; }
