@@ -1,10 +1,31 @@
-<!-- dashboard page, just placeholders for now so the layout is there before the d3 stuff -->
+<!-- dashboard page, the slider at the top filters everything below it -->
 {% extends "base.html" %}
 {% block content %}
 <h1>Dashboard</h1>
-<!-- year slider will go here, it filters the map and chart at the same time -->
-<div class="controls">Year slider goes here</div>
-<!-- ids matter bc d3 will select these divs by id to draw into them later -->
+<p class="intro">Environment Agency surveys along the Lower Thames, from Cliveden down to Molesey.
+   Drag the slider to see how the catch changes from year to year.</p>
+
+<!-- year filter, the min and max get set by dashboard.js once it knows which years are in the data -->
+<div class="panel controls">
+    <label for="year-slider">Showing: <strong id="year-label">All years</strong></label>
+    <input type="range" id="year-slider" min="0" max="0" value="0" step="1">
+    <div class="slider-ticks" id="slider-ticks"></div>
+    <p class="note">There were no surveys in 2021. Juvenile "fry" sites were netted from 2023 onwards,
+       which is why small fish like minnow jump up from that year.</p>
+</div>
+
+<!-- map goes here in the next step -->
 <div id="map" class="panel">Map goes here</div>
-<div id="bar-chart" class="panel">Bar chart goes here</div>
+
+<!-- d3 draws the bar chart inside #bar-chart -->
+<div class="panel">
+    <h2 id="chart-title">Fish caught by species, all years</h2>
+    <div id="bar-chart"></div>
+</div>
+
+<!-- scripts go last so the divs above already exist when the js runs -->
+<!-- d3 is saved in our static folder (lab 05 static files) so the dashboard doesnt rely on a cdn -->
+<script src="{{ url_for('static', filename='js/d3.v7.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/barchart.js') }}"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
 {% endblock %}
