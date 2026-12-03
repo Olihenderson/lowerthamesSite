@@ -1,0 +1,12 @@
+<!-- extends has to be the first tag, it pulls in base.html and we just fill the content block -->
+{% extends "base.html" %}
+{% block content %}
+<!-- hero section, big question up top so ppl know what the site is for straight away -->
+<section class="hero">
+    <h1>How healthy are the fish of the Lower Thames?</h1>
+    <p>Explore Environment Agency freshwater fish surveys across the Lower Thames catchment:
+       where surveys happen, which species dominate, and how populations change over the years.</p>
+    <!-- orange button bc its the main thing i want ppl to click -->
+    <a class="button" href="{{ url_for('dashboard') }}">Open the dashboard</a>
+</section>
+{% endblock %}
